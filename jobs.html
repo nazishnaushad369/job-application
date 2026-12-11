@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect - Search Vacancies</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Main search area -->
+  <main class="py-5" style="background-color: var(--light-color);">
+    <div class="container">
+      
+      <div class="mb-4">
+        <h1 class="fw-bold mb-1">Search Job Directory</h1>
+        <p class="text-muted">Find hybrid, remote, full-time or intern tech vacancies</p>
+      </div>
+
+      <!-- Quick filters bar -->
+      <div class="card card-premium p-3 border-0 bg-white mb-4 shadow-sm">
+        <form id="public-search-form" class="row g-3">
+          <div class="col-md-5">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-search"></i></span>
+              <input type="text" id="input-pub-keyword" class="form-control form-control-premium border-0 bg-light" placeholder="Job Title, Skills or Company...">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-geo-alt"></i></span>
+              <input type="text" id="input-pub-location" list="pub-locations-list" class="form-control form-control-premium border-0 bg-light" placeholder="City, State, or Remote...">
+              <datalist id="pub-locations-list"></datalist>
+            </div>
+          </div>
+          <div class="col-md-3 d-grid">
+            <button type="submit" class="btn btn-primary-premium btn-sm"><i class="bi bi-funnel"></i> Apply Search</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="row g-4">
+        <!-- Sidebar filters -->
+        <div class="col-lg-3">
+          <div class="card card-premium p-3 border-0 bg-white shadow-sm sticky-lg-top" style="top: 90px; z-index: 10;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="fw-bold mb-0">Refine Search</h6>
+              <button id="btn-pub-reset" class="btn btn-sm btn-link text-decoration-none p-0 text-muted small">Reset</button>
+            </div>
+
+            <!-- Job Types -->
+            <div class="mb-4">
+              <label class="form-label fw-bold text-muted small">Job Type</label>
+              <div class="form-check mb-1">
+                <input class="form-check-input filter-pub-check filter-type" type="checkbox" value="Full Time" id="type-ft">
+                <label class="form-check-label text-muted small" for="type-ft">Full Time</label>
+              </div>
+              <div class="form-check mb-1">
+                <input class="form-check-input filter-pub-check filter-type" type="checkbox" value="Part Time" id="type-pt">
+                <label class="form-check-label text-muted small" for="type-pt">Part Time</label>
+              </div>
+              <div class="form-check mb-1">
+                <input class="form-check-input filter-pub-check filter-type" type="checkbox" value="Remote" id="type-re">
+                <label class="form-check-label text-muted small" for="type-re">Remote</label>
+              </div>
+              <div class="form-check mb-1">
+                <input class="form-check-input filter-pub-check filter-type" type="checkbox" value="Internship" id="type-in">
+                <label class="form-check-label text-muted small" for="type-in">Internship</label>
+              </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="mb-4">
+              <label class="form-label fw-bold text-muted small">Required Experience</label>
+              <div class="form-check mb-1">
+                <input class="form-check-input filter-pub-check filter-exp" type="checkbox" value="Fresher" id="exp-fr">
+                <label class="form-check-label text-muted small" for="exp-fr">Fresher</label>
+              </div>
+              <div class="form-check mb-1">
+                <input class="form-check-input filter-pub-check filter-exp" type="checkbox" value="1-2 Years" id="exp-jr">
+                <label class="form-check-label text-muted small" for="exp-jr">1-2 Years</label>
+              </div>
+              <div class="form-check mb-1">
+                <input class="form-check-input filter-pub-check filter-exp" type="checkbox" value="3-5 Years" id="exp-mid">
+                <label class="form-check-label text-muted small" for="exp-mid">3-5 Years</label>
+              </div>
+              <div class="form-check mb-1">
+                <input class="form-check-input filter-pub-check filter-exp" type="checkbox" value="5+ Years" id="exp-sr">
+                <label class="form-check-label text-muted small" for="exp-sr">5+ Years</label>
+              </div>
+            </div>
+
+            <!-- Salary -->
+            <div>
+              <label class="form-label fw-bold text-muted small">Salary Tier</label>
+              <select id="select-pub-salary" class="form-select form-select-sm bg-light border-0 shadow-sm">
+                <option value="all">All Salaries</option>
+                <option value="low">Under $100k</option>
+                <option value="mid">$100k - $150k</option>
+                <option value="high">Above $150k</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid list -->
+        <div class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-muted small" id="pub-jobs-count">0 matching listings found</span>
+          </div>
+
+          <div class="row g-4" id="pub-jobs-container">
+            <!-- JS Injection -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="./js/data.js"></script>
+  <script src="./js/common.js"></script>
+  
+  <!-- Page Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("pub-jobs-container");
+      const countLabel = document.getElementById("pub-jobs-count");
+      
+      const keywordInput = document.getElementById("input-pub-keyword");
+      const locationInput = document.getElementById("input-pub-location");
+      const salarySelect = document.getElementById("select-pub-salary");
+
+      // Parse initial URL parameters
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("search")) keywordInput.value = params.get("search");
+      if (params.get("location")) locationInput.value = params.get("location");
+      if (params.get("type")) {
+        const typeCheckbox = Array.from(document.querySelectorAll(".filter-type")).find(c => c.value.toLowerCase() === params.get("type").toLowerCase());
+        if (typeCheckbox) typeCheckbox.checked = true;
+      }
+
+      // Populate locations datalist
+      const locations = [...new Set(JobConnectAPI.getJobs().filter(j => j.active).map(j => j.location))];
+      const locationsDatalist = document.getElementById("pub-locations-list");
+      if (locationsDatalist) {
+        locationsDatalist.innerHTML = locations.map(loc => `<option value="${loc}"></option>`).join("");
+      }
+
+      document.getElementById("public-search-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        applyFilters();
+      });
+
+      document.querySelectorAll(".filter-pub-check, #select-pub-salary").forEach(el => {
+        el.addEventListener("change", applyFilters);
+      });
+
+      document.getElementById("btn-pub-reset").addEventListener("click", () => {
+        keywordInput.value = "";
+        locationInput.value = "";
+        document.querySelectorAll(".filter-pub-check").forEach(c => c.checked = false);
+        salarySelect.value = "all";
+        applyFilters();
+      });
+
+      function applyFilters() {
+        const jobs = JobConnectAPI.getJobs().filter(j => j.active);
+        const keyword = keywordInput.value.trim().toLowerCase();
+        const location = locationInput.value.trim().toLowerCase();
+        
+        const selectedTypes = Array.from(document.querySelectorAll(".filter-type:checked")).map(c => c.value);
+        const selectedExps = Array.from(document.querySelectorAll(".filter-exp:checked")).map(c => c.value);
+        const salaryVal = salarySelect.value;
+
+        const filtered = jobs.filter(job => {
+          const comp = JobConnectAPI.getCompany(job.companyId) || { name: job.companyName };
+          
+          const matchesKeyword = !keyword || 
+            job.title.toLowerCase().includes(keyword) || 
+            job.requirements.toLowerCase().includes(keyword) || 
+            comp.name.toLowerCase().includes(keyword);
+
+          const matchesLocation = !location || job.location.toLowerCase().includes(location);
+          const matchesType = selectedTypes.length === 0 || selectedTypes.includes(job.type);
+          const matchesExp = selectedExps.length === 0 || selectedExps.includes(job.experience);
+
+          // Salary check (e.g. "$140k - $165k" -> parses 140)
+          let matchesSalary = true;
+          const minSal = parseInt(job.salary.replace(/[^\d-]/g, '').split('-')[0]) || 0;
+          if (salaryVal === 'low') {
+            matchesSalary = minSal < 100;
+          } else if (salaryVal === 'mid') {
+            matchesSalary = minSal >= 100 && minSal <= 150;
+          } else if (salaryVal === 'high') {
+            matchesSalary = minSal > 150;
+          }
+
+          return matchesKeyword && matchesLocation && matchesType && matchesExp && matchesSalary;
+        });
+
+        renderJobs(filtered);
+      }
+
+      function renderJobs(list) {
+        countLabel.innerText = `${list.length} matching listings found`;
+
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div class="col-12 text-center py-5">
+              <i class="bi bi-search text-muted display-4"></i>
+              <h5 class="fw-bold mt-3">No matching listings found</h5>
+              <p class="text-muted">Modify keywords or filter values and try again.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = list.map(job => {
+          const comp = JobConnectAPI.getCompany(job.companyId) || { logo: "🏢", name: job.companyName };
+          const saved = JobConnectAPI.isJobSaved(job.id);
+          
+          return `
+            <div class="col-12">
+              <div class="card card-premium p-4">
+                <div class="row align-items-center gy-3">
+                  <div class="col-md-8">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                      <span class="fs-2 bg-light p-2 rounded-3">${comp.logo}</span>
+                      <div>
+                        <h5 class="fw-bold mb-0"><a href="./job-details.html?id=${job.id}" class="text-dark hover-primary">${job.title}</a></h5>
+                        <p class="text-muted small mb-0">${comp.name} &bull; <i class="bi bi-geo-alt"></i> ${job.location}</p>
+                      </div>
+                    </div>
+                    
+                    <div class="d-flex flex-wrap gap-2 mb-2">
+                      <span class="badge bg-light text-dark border">${job.type}</span>
+                      <span class="badge bg-light text-dark border"><i class="bi bi-mortarboard"></i> ${job.experience}</span>
+                      <span class="badge bg-light text-dark border"><i class="bi bi-wallet2"></i> ${job.salary}</span>
+                    </div>
+                    <p class="text-muted small mb-0 text-truncate-2">${job.description}</p>
+                  </div>
+                  <div class="col-md-4 text-md-end d-flex flex-row flex-md-column justify-content-between align-items-end h-100 gap-2">
+                    <button class="btn btn-sm btn-link p-0 text-decoration-none save-job-btn order-md-1" data-job-id="${job.id}">
+                      <i class="bi ${saved ? 'bi-bookmark-fill text-primary' : 'bi-bookmark'} fs-5"></i>
+                      <span class="d-md-none ms-1">Save Job</span>
+                    </button>
+                    <div class="d-flex gap-2 order-md-2 w-100 justify-content-end">
+                      <a href="./job-details.html?id=${job.id}" class="btn btn-outline-premium btn-sm">Details</a>
+                      <button class="btn btn-primary-premium btn-sm apply-now-btn" data-job-id="${job.id}">Apply Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Bookmark / Apply Click Delegation
+      container.addEventListener("click", (e) => {
+        const saveBtn = e.target.closest(".save-job-btn");
+        const applyBtn = e.target.closest(".apply-now-btn");
+        const user = JobConnectAPI.getCurrentUser();
+
+        if (saveBtn) {
+          if (!user || user.role !== 'student') {
+            alert("Please log in as a Student to bookmark this vacancy.");
+            window.location.href = "./login.html";
+            return;
+          }
+          const jobId = saveBtn.getAttribute("data-job-id");
+          const nowSaved = JobConnectAPI.toggleSaveJob(jobId);
+          saveBtn.querySelector("i").className = nowSaved ? "bi bi-bookmark-fill text-primary fs-5" : "bi bi-bookmark fs-5";
+          showToast(nowSaved ? "Job bookmarked." : "Job bookmark removed.");
+        }
+
+        if (applyBtn) {
+          const jobId = applyBtn.getAttribute("data-job-id");
+          if (!user || user.role !== 'student') {
+            alert("Please login or create a Job Seeker account to apply for this position.");
+            window.location.href = `./login.html?redirect=student/apply.html?id=${jobId}`;
+            return;
+          }
+          window.location.href = `./student/apply.html?id=${jobId}`;
+        }
+      });
+
+      // Init
+      applyFilters();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect - Job Details</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Details Content -->
+  <main class="py-5" style="background-color: var(--light-color);">
+    <div class="container" id="public-details-container">
+      <!-- JS Injection -->
+    </div>
+  </main>
+
+  <!-- Dynamic Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="./js/data.js"></script>
+  <script src="./js/common.js"></script>
+  
+  <!-- Page Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("public-details-container");
+      const params = new URLSearchParams(window.location.search);
+      const jobId = parseInt(params.get("id"));
+
+      if (isNaN(jobId)) {
+        container.innerHTML = `
+          <div class="text-center py-5">
+            <i class="bi bi-exclamation-octagon text-danger display-4"></i>
+            <h4 class="fw-bold mt-3">Position ID missing</h4>
+            <p class="text-muted">Return to the job search directory to select a position.</p>
+            <a href="./jobs.html" class="btn btn-primary-premium btn-sm mt-2">Browse Jobs</a>
+          </div>
+        `;
+        return;
+      }
+
+      const job = JobConnectAPI.getJob(jobId);
+      if (!job) {
+        container.innerHTML = `
+          <div class="text-center py-5">
+            <i class="bi bi-slash-circle text-muted display-4"></i>
+            <h4 class="fw-bold mt-3">Vacancy Not Found</h4>
+            <p class="text-muted">The position listing may have expired or been deactivated.</p>
+            <a href="./jobs.html" class="btn btn-primary-premium btn-sm mt-2">Browse Jobs</a>
+          </div>
+        `;
+        return;
+      }
+
+      const comp = JobConnectAPI.getCompany(job.companyId) || { name: job.companyName, logo: "🏢", industry: "N/A", size: "N/A", location: job.location, website: "#", description: "No description available." };
+      const user = JobConnectAPI.getCurrentUser();
+      const saved = JobConnectAPI.isJobSaved(jobId);
+
+      // Check application status if student
+      let applicationStatusHtml = '';
+      if (user && user.role === 'student') {
+        const apps = JobConnectAPI.getApplications();
+        const app = apps.find(a => a.jobId === jobId && a.studentEmail === user.email);
+        if (app) {
+          let badge = 'status-applied';
+          if (app.status === 'Under Review') badge = 'status-under-review';
+          if (app.status === 'Shortlisted') badge = 'status-shortlisted';
+          if (app.status === 'Rejected') badge = 'status-rejected';
+          if (app.status === 'Selected') badge = 'status-selected';
+
+          applicationStatusHtml = `
+            <div class="d-flex flex-column align-items-md-end">
+              <span class="badge-status ${badge}"><i class="bi bi-check-circle-fill"></i> Applied</span>
+              <small class="text-muted mt-1">Pipeline Status: <strong>${app.status}</strong></small>
+            </div>
+          `;
+        }
+      }
+
+      // Bullets check
+      const reqsHtml = job.requirements.split(',').map(r => `<li><i class="bi bi-check-circle-fill text-success me-2"></i> ${r.trim()}</li>`).join("");
+
+      container.innerHTML = `
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <!-- Breadcrumbs -->
+            <nav aria-label="breadcrumb" class="mb-3">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="./jobs.html">Search Jobs</a></li>
+                <li class="breadcrumb-item active" aria-current="page">${job.title}</li>
+              </ol>
+            </nav>
+
+            <!-- Card Header -->
+            <div class="card card-premium p-4 mb-4">
+              <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="fs-1 bg-light p-3 rounded-3">${comp.logo}</span>
+                  <div>
+                    <h2 class="fw-bold mb-1">${job.title}</h2>
+                    <p class="text-muted mb-0">${comp.name} &bull; <i class="bi bi-geo-alt"></i> ${job.location}</p>
+                  </div>
+                </div>
+                
+                <div class="d-flex gap-2 align-items-center">
+                  <button class="btn btn-outline-premium btn-sm" id="btn-details-save">
+                    <i class="bi ${saved ? 'bi-bookmark-fill' : 'bi-bookmark'}"></i> ${saved ? 'Saved' : 'Save Job'}
+                  </button>
+                  ${applicationStatusHtml ? applicationStatusHtml : `<button class="btn btn-primary-premium btn-sm" id="btn-details-apply">Apply Now</button>`}
+                </div>
+              </div>
+
+              <hr class="my-4">
+
+              <div class="row g-3 text-center">
+                <div class="col-6 col-md-3">
+                  <small class="text-muted d-block mb-1">SALARY</small>
+                  <strong class="text-dark"><i class="bi bi-wallet2 text-primary"></i> ${job.salary}</strong>
+                </div>
+                <div class="col-6 col-md-3">
+                  <small class="text-muted d-block mb-1">JOB TYPE</small>
+                  <strong class="text-dark"><i class="bi bi-clock text-success"></i> ${job.type}</strong>
+                </div>
+                <div class="col-6 col-md-3">
+                  <small class="text-muted d-block mb-1">EXPERIENCE</small>
+                  <strong class="text-dark"><i class="bi bi-award text-info"></i> ${job.experience}</strong>
+                </div>
+                <div class="col-6 col-md-3">
+                  <small class="text-muted d-block mb-1">DATE POSTED</small>
+                  <strong class="text-dark"><i class="bi bi-calendar-event text-warning"></i> ${job.postedDate}</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Job Description -->
+            <div class="card card-premium p-4 mb-4">
+              <h5 class="fw-bold mb-3 border-bottom pb-2">Vacancy Description</h5>
+              <p class="text-muted" style="line-height: 1.75;">${job.description}</p>
+              
+              <h5 class="fw-bold mt-4 mb-3 border-bottom pb-2">Technical Skills & Requirements</h5>
+              <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                ${reqsHtml}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Company Details Card -->
+          <div class="col-lg-4">
+            <div class="card card-premium p-4 sticky-lg-top" style="top:90px;">
+              <h5 class="fw-bold mb-3 border-bottom pb-2">Hiring Enterprise</h5>
+              <div class="text-center mb-3">
+                <span class="fs-1">${comp.logo}</span>
+                <h4 class="fw-bold mt-2 mb-0">${comp.name}</h4>
+                <p class="text-muted small">${comp.industry}</p>
+              </div>
+
+              <div class="d-flex flex-column gap-2 small border-top pt-3 mb-3">
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Scale Size:</span>
+                  <strong class="text-dark">${comp.size}</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Headquarters:</span>
+                  <strong class="text-dark">${comp.location}</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Website:</span>
+                  <a href="${comp.website}" target="_blank" class="fw-bold text-primary">Visit site <i class="bi bi-box-arrow-up-right"></i></a>
+                </div>
+              </div>
+
+              <p class="text-muted small mb-0">${comp.description}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Apply button action logic
+      const applyBtn = document.getElementById("btn-details-apply");
+      if (applyBtn) {
+        applyBtn.addEventListener("click", () => {
+          if (!user || user.role !== 'student') {
+            alert("Please login or create a Job Seeker account to apply for this position.");
+            window.location.href = `./login.html?redirect=student/apply.html?id=${jobId}`;
+            return;
+          }
+          window.location.href = `./student/apply.html?id=${jobId}`;
+        });
+      }
+
+      // Save button action logic
+      const saveBtn = document.getElementById("btn-details-save");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", () => {
+          if (!user || user.role !== 'student') {
+            alert("Please log in as a Student to bookmark this vacancy.");
+            window.location.href = "./login.html";
+            return;
+          }
+          const nowSaved = JobConnectAPI.toggleSaveJob(jobId);
+          saveBtn.querySelector("i").className = nowSaved ? "bi bi-bookmark-fill" : "bi bi-bookmark";
+          saveBtn.innerHTML = nowSaved ? '<i class="bi bi-bookmark-fill"></i> Saved' : '<i class="bi bi-bookmark"></i> Save Job';
+          showToast(nowSaved ? "Job bookmarked." : "Job bookmark removed.");
+        });
+      }
+    });
+  </script>
+</body>
+</html>

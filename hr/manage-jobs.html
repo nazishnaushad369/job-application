@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect - Manage Job Listings</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Dashboard Container Shell -->
+  <div class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar-premium">
+      <div class="px-2 mb-3 d-none d-lg-block">
+        <h6 class="text-uppercase text-muted fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Company HR Menu</h6>
+      </div>
+      <a href="./dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="./post-job.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Post Job</a>
+      <a href="./manage-jobs.html" class="sidebar-link active"><i class="bi bi-briefcase"></i> Manage Jobs</a>
+      <a href="./applicants.html" class="sidebar-link"><i class="bi bi-people"></i> Applicants</a>
+      <a href="./company-profile.html" class="sidebar-link"><i class="bi bi-shop"></i> Company Profile</a>
+      <hr class="my-3 text-muted opacity-25">
+      <a href="javascript:void(0)" class="sidebar-link text-danger logout-btn"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+          <h2 class="fw-bold mb-1">Manage Job Listings</h2>
+          <p class="text-muted">Review, edit, activate, close or permanently remove vacancies belonging to your company</p>
+        </div>
+        <a href="./post-job.html" class="btn btn-primary-premium btn-sm"><i class="bi bi-plus-circle"></i> Post a Job</a>
+      </div>
+
+      <div class="card card-premium p-4 border-0 bg-white shadow-sm">
+        <div class="table-responsive">
+          <table class="table align-middle table-hover mb-0">
+            <thead class="table-light">
+              <tr class="small text-muted">
+                <th scope="col">Job Position</th>
+                <th scope="col">Date Posted</th>
+                <th scope="col">Vacancy Parameters</th>
+                <th scope="col">Open Status</th>
+                <th scope="col">Applicants Logged</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="recruiter-jobs-table-body" class="small">
+              <!-- JS Injection -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Dynamic Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/hr.js"></script>
+</body>
+</html>

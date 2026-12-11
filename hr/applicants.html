@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect - Pipeline Applicants</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Dashboard Container Shell -->
+  <div class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar-premium">
+      <div class="px-2 mb-3 d-none d-lg-block">
+        <h6 class="text-uppercase text-muted fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Company HR Menu</h6>
+      </div>
+      <a href="./dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="./post-job.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Post Job</a>
+      <a href="./manage-jobs.html" class="sidebar-link"><i class="bi bi-briefcase"></i> Manage Jobs</a>
+      <a href="./applicants.html" class="sidebar-link active"><i class="bi bi-people"></i> Applicants</a>
+      <a href="./company-profile.html" class="sidebar-link"><i class="bi bi-shop"></i> Company Profile</a>
+      <hr class="my-3 text-muted opacity-25">
+      <a href="javascript:void(0)" class="sidebar-link text-danger logout-btn"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <div class="mb-4">
+        <h2 class="fw-bold mb-1">Pipeline Applicants</h2>
+        <p class="text-muted">Inspect cover letters, credentials, and progress applicant stages for jobs posted by your company</p>
+      </div>
+
+      <!-- Filters Row -->
+      <div class="card card-premium p-3 border-0 bg-white mb-4 shadow-sm">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <label class="form-label small text-muted fw-semibold">Filter by Job Posting</label>
+            <select id="select-job-filter" class="form-select form-select-premium bg-light border-0 shadow-sm">
+              <option value="all">All Jobs</option>
+              <!-- JS Injection -->
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small text-muted fw-semibold">Filter by Stage Status</label>
+            <select id="select-status-filter" class="form-select form-select-premium bg-light border-0 shadow-sm">
+              <option value="all">All Statuses</option>
+              <option value="Applied">Applied</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Selected">Selected</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-premium p-4 border-0 bg-white shadow-sm">
+        <div class="table-responsive">
+          <table class="table align-middle table-hover mb-0">
+            <thead class="table-light">
+              <tr class="small text-muted">
+                <th scope="col">Candidate</th>
+                <th scope="col">Job Applied</th>
+                <th scope="col">Qualification</th>
+                <th scope="col">Technical Skills</th>
+                <th scope="col">Date Applied</th>
+                <th scope="col">Status Stage</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="recruiter-applicants-table-body" class="small">
+              <!-- JS Injection -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Dynamic Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/hr.js"></script>
+</body>
+</html>

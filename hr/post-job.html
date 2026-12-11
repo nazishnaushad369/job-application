@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect - Publish Job Listing</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Dashboard Container Shell -->
+  <div class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar-premium">
+      <div class="px-2 mb-3 d-none d-lg-block">
+        <h6 class="text-uppercase text-muted fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Company HR Menu</h6>
+      </div>
+      <a href="./dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="./post-job.html" class="sidebar-link active"><i class="bi bi-plus-circle"></i> Post Job</a>
+      <a href="./manage-jobs.html" class="sidebar-link"><i class="bi bi-briefcase"></i> Manage Jobs</a>
+      <a href="./applicants.html" class="sidebar-link"><i class="bi bi-people"></i> Applicants</a>
+      <a href="./company-profile.html" class="sidebar-link"><i class="bi bi-shop"></i> Company Profile</a>
+      <hr class="my-3 text-muted opacity-25">
+      <a href="javascript:void(0)" class="sidebar-link text-danger logout-btn"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <div class="mb-4">
+        <h2 class="fw-bold mb-1" id="recruiter-post-title">Post a New Job Listing</h2>
+        <p class="text-muted">Create a vacancy detailing required technical skill tags, qualifications, and parameters</p>
+      </div>
+
+      <div class="card card-premium p-4 border-0 bg-white shadow-sm">
+        <form id="recruiter-post-form">
+          <input type="hidden" id="input-post-id">
+          
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small text-muted fw-semibold">Job Title *</label>
+              <input type="text" id="input-post-title-field" class="form-control form-control-premium" required placeholder="e.g. Java Developer">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted fw-semibold">Location Type *</label>
+              <input type="text" id="input-post-location" class="form-control form-control-premium" required placeholder="e.g. Bangalore, Remote, or Hybrid">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small text-muted fw-semibold">Employment Type *</label>
+              <select id="input-post-type" class="form-select form-select-premium bg-light border-0 shadow-sm">
+                <option value="Full Time">Full Time</option>
+                <option value="Part Time">Part Time</option>
+                <option value="Internship">Internship</option>
+                <option value="Contract">Contract</option>
+                <option value="Remote">Remote</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small text-muted fw-semibold">Experience Tier *</label>
+              <select id="input-post-exp" class="form-select form-select-premium bg-light border-0 shadow-sm">
+                <option value="Fresher">Fresher (Entry Level)</option>
+                <option value="1-2 Years">1-2 Years</option>
+                <option value="3-5 Years">3-5 Years</option>
+                <option value="5+ Years">5+ Years</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small text-muted fw-semibold">Salary Tier *</label>
+              <input type="text" id="input-post-salary" class="form-control form-control-premium" required placeholder="e.g. $85k - $110k">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label small text-muted fw-semibold">Required Technical Skills * (Comma-separated)</label>
+              <input type="text" id="input-post-reqs" class="form-control form-control-premium" required placeholder="e.g. Java, Spring Boot, SQL">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label small text-muted fw-semibold">Responsibilities</label>
+              <textarea id="input-post-responsibilities" class="form-control form-control-premium" rows="3" placeholder="List key responsibilities details..."></textarea>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label small text-muted fw-semibold">Required Qualifications</label>
+              <input type="text" id="input-post-qualifications" class="form-control form-control-premium" placeholder="e.g. MCA, BTech, graduation year 2026">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label small text-muted fw-semibold">Preferred Skills</label>
+              <input type="text" id="input-post-prefskills" class="form-control form-control-premium" placeholder="e.g. Spring Security, Azure, Docker">
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label small text-muted fw-semibold">Application Deadline</label>
+              <input type="date" id="input-post-deadline" class="form-control form-control-premium">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label small text-muted fw-semibold">Job Description * (Minimum 50 characters)</label>
+              <textarea id="input-post-desc" class="form-control form-control-premium" rows="6" required minlength="50" placeholder="Provide a detailed job description overview here..."></textarea>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-top text-end">
+            <a href="./manage-jobs.html" class="btn btn-outline-secondary btn-sm me-2">Cancel</a>
+            <button type="submit" id="recruiter-post-submit-btn" class="btn btn-primary-premium btn-sm px-4">Publish Job <i class="bi bi-send"></i></button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Dynamic Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/hr.js"></script>
+</body>
+</html>

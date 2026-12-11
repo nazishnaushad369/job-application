@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect - About Us</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Global Header -->
+  <header id="global-header"></header>
+
+  <!-- About Banner -->
+  <section class="py-5 bg-white border-bottom">
+    <div class="container text-center py-4">
+      <h1 class="display-5 fw-extrabold text-dark mb-2">About JobConnect</h1>
+      <p class="lead text-muted mx-auto col-lg-8">A comprehensive tech recruitment hub linking job seekers, recruiters, and platform administrators. Built for university viva evaluation demonstrations.</p>
+    </div>
+  </section>
+
+  <!-- Capabilities cards -->
+  <section class="py-5" style="background-color: var(--light-color);">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Designed for Three Target Roles</h2>
+        <p class="text-muted">A modular architecture that prepares frontend code for Java MVC integrations</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card card-premium p-4 h-100 border-top border-4 border-primary">
+            <div class="fs-1 text-primary mb-3"><i class="bi bi-person-workspace"></i></div>
+            <h4 class="fw-bold">1. Job Seeker</h4>
+            <p class="text-muted small">Search and bookmark roles. Submit cover letters, attach simulated resume names, build user profiles, and audit application statuses.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-premium p-4 h-100 border-top border-4 border-success">
+            <div class="fs-1 text-success mb-3"><i class="bi bi-person-video3"></i></div>
+            <h4 class="fw-bold">2. Recruiter</h4>
+            <p class="text-muted small">Create and modify listings. Inspect incoming candidate cover letters and profiles, download resumes, and manage pipeline statuses.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-premium p-4 h-100 border-top border-4 border-warning">
+            <div class="fs-1 text-warning mb-3"><i class="bi bi-shield-lock-fill"></i></div>
+            <h4 class="fw-bold">3. Platform Admin</h4>
+            <p class="text-muted small">Audit and moderate. Block or restore seeker and recruiter access credentials, moderate vacancies, and download data exports.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordions -->
+  <section class="py-5 bg-white border-top">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="text-center mb-5">
+            <h2 class="fw-bold">Frequently Asked Questions</h2>
+            <p class="text-muted">Common questions about the recruitment workflow</p>
+          </div>
+
+          <div class="accordion" id="faqAccordion">
+            
+            <div class="accordion-item border-0 card-premium mb-3">
+              <h2 class="accordion-header" id="faq1">
+                <button class="accordion-button fw-bold text-dark bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                  How does data persist in this frontend-only portal?
+                </button>
+              </h2>
+              <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="faq1" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted small pt-0">
+                  Data is cached in the browser's <code>localStorage</code> by the <code>js/data.js</code> module. This acts as a mock database. Any changes you perform, such as applying for a job, deleting a vacancy, or suspending an account, will persist across page refreshes.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 card-premium mb-3">
+              <h2 class="accordion-header" id="faq2">
+                <button class="accordion-button collapsed fw-bold text-dark bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                  How can I demonstrate different user roles for my viva evaluation?
+                </button>
+              </h2>
+              <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="faq2" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted small pt-0">
+                  To demonstrate different user roles (Student, Recruiter, Admin), navigate to the Log In page, choose one of the Demonstration Account profiles to auto-fill the fields, and click <strong>Sign In</strong>. The system will route you to the correct dashboard based on your credentials.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item border-0 card-premium mb-3">
+              <h2 class="accordion-header" id="faq3">
+                <button class="accordion-button collapsed fw-bold text-dark bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                  How easy is it to connect this structure to a Java Spring Boot backend?
+                </button>
+              </h2>
+              <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="faq3" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted small pt-0">
+                  Very easy. All mock queries and CRUD events are encapsulated inside <code>js/data.js</code> under the namespace <code>JobConnectAPI</code>. When integrating Spring Boot REST controllers, you only need to replace the local mock bodies in <code>js/data.js</code> with standard Javascript <code>fetch()</code> API queries.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback Form -->
+  <section class="py-5" style="background-color: var(--light-color);">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <div class="card card-premium p-4 bg-white border-0 shadow-lg">
+            <h4 class="fw-bold mb-2">Send Us Feedback</h4>
+            <p class="text-muted small mb-4">Let us know how your evaluation is going or submit portal inquiries.</p>
+            
+            <form id="about-feedback-form" novalidate>
+              <div class="mb-3">
+                <label for="fb-name" class="form-label fw-semibold text-muted small">Your Name</label>
+                <input type="text" id="fb-name" class="form-control form-control-premium" required>
+                <div class="invalid-feedback">Full name is required.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="fb-email" class="form-label fw-semibold text-muted small">Email Address</label>
+                <input type="email" id="fb-email" class="form-control form-control-premium" required>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="fb-message" class="form-label fw-semibold text-muted small">Inquiry Message</label>
+                <textarea id="fb-message" class="form-control form-control-premium" rows="4" required minlength="10"></textarea>
+                <div class="invalid-feedback">Please enter a message (minimum 10 characters).</div>
+              </div>
+
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-primary-premium">Submit Message <i class="bi bi-send"></i></button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="./js/data.js"></script>
+  <script src="./js/common.js"></script>
+  
+  <!-- Page Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("about-feedback-form");
+      
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        let valid = true;
+        const name = document.getElementById("fb-name");
+        const email = document.getElementById("fb-email");
+        const msg = document.getElementById("fb-message");
+
+        if (!name.value.trim()) { name.classList.add("is-invalid"); valid = false; } else name.classList.remove("is-invalid");
+        if (!email.value.trim() || !email.value.includes("@")) { email.classList.add("is-invalid"); valid = false; } else email.classList.remove("is-invalid");
+        if (msg.value.trim().length < 10) { msg.classList.add("is-invalid"); valid = false; } else msg.classList.remove("is-invalid");
+
+        if (valid) {
+          alert(`Thank you, ${name.value.trim()}! Your feedback inquiry was recorded in the database.`);
+          form.reset();
+          showToast("Feedback submitted successfully.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

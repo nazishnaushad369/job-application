@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect - Login</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body class="d-flex flex-column min-vh-100" style="background-color: var(--light-color);">
+
+  <!-- Dynamic Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Login Form Main -->
+  <main class="my-auto py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-8">
+          
+          <div class="card card-premium p-4 border-0 bg-white shadow-lg">
+            <div class="text-center mb-4">
+              <h2 class="fw-bold mb-1">Welcome Back</h2>
+              <p class="text-muted small">Sign in to search vacancies or coordinate candidate pools</p>
+            </div>
+
+            <!-- Error banner -->
+            <div class="alert alert-danger d-none" id="login-error-box" role="alert">
+              Error credentials text
+            </div>
+
+            <form id="login-form" novalidate>
+              <div class="mb-3">
+                <label for="input-login-email" class="form-label fw-semibold text-muted small">Email Address</label>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span>
+                  <input type="email" id="input-login-email" class="form-control form-control-premium border-start-0" placeholder="your@email.com" required>
+                  <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label for="input-login-password" class="form-label fw-semibold text-muted small mb-0">Password</label>
+                  <a href="#" onclick="alert('Simulation: Password reset email sent.'); return false;" class="small text-primary text-decoration-none fw-semibold">Forgot Password?</a>
+                </div>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock"></i></span>
+                  <input type="password" id="input-login-password" class="form-control form-control-premium border-start-0" placeholder="••••••••" required>
+                  <div class="invalid-feedback">Password is required.</div>
+                </div>
+              </div>
+
+              <div class="d-grid gap-2 mb-3">
+                <button type="submit" class="btn btn-primary-premium">Sign In</button>
+              </div>
+
+              <div class="text-center">
+                <span class="small text-muted">New to the portal? <a href="./register.html" class="text-primary text-decoration-none fw-semibold">Create account</a></span>
+              </div>
+            </form>
+
+            <hr class="my-4">
+
+            <!-- Demo selectors -->
+            <div>
+              <h6 class="fw-bold text-center mb-3 text-muted small">Demonstration Accounts (Click to auto-fill)</h6>
+              <div class="d-flex flex-column gap-2">
+                <button type="button" class="btn btn-sm btn-light border text-start d-flex justify-content-between align-items-center demo-btn" data-email="student@example.com" data-pass="password">
+                  <div>
+                    <span class="badge bg-primary text-white me-2">Student</span>
+                    <span class="small text-dark fw-medium">student@example.com</span>
+                  </div>
+                  <i class="bi bi-arrow-right-short text-muted"></i>
+                </button>
+                
+                <button type="button" class="btn btn-sm btn-light border text-start d-flex justify-content-between align-items-center demo-btn" data-email="hr@abctech.com" data-pass="password">
+                  <div>
+                    <span class="badge bg-success text-white me-2">Company HR</span>
+                    <span class="small text-dark fw-medium">hr@abctech.com</span>
+                  </div>
+                  <i class="bi bi-arrow-right-short text-muted"></i>
+                </button>
+
+                <button type="button" class="btn btn-sm btn-light border text-start d-flex justify-content-between align-items-center demo-btn" data-email="admin@jobconnect.com" data-pass="password">
+                  <div>
+                    <span class="badge bg-warning text-dark me-2">Admin</span>
+                    <span class="small text-dark fw-medium">admin@jobconnect.com</span>
+                  </div>
+                  <i class="bi bi-arrow-right-short text-muted"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dynamic Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="./js/data.js"></script>
+  <script src="./js/common.js"></script>
+  
+  <!-- Page Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("login-form");
+      const emailInput = document.getElementById("input-login-email");
+      const passInput = document.getElementById("input-login-password");
+      const errorBox = document.getElementById("login-error-box");
+
+      // Demo buttons auto-fill
+      document.querySelectorAll(".demo-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          emailInput.value = btn.getAttribute("data-email") || "";
+          passInput.value = btn.getAttribute("data-pass") || "";
+          emailInput.classList.remove("is-invalid");
+          passInput.classList.remove("is-invalid");
+          errorBox.classList.add("d-none");
+          if (typeof showToast === "function") {
+            showToast("Auto-filled credentials for " + emailInput.value, "info");
+          }
+        });
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        const email = emailInput.value.trim();
+        const pass = passInput.value;
+
+        let valid = true;
+        if (!email || !email.includes("@")) {
+          emailInput.classList.add("is-invalid");
+          valid = false;
+        } else {
+          emailInput.classList.remove("is-invalid");
+        }
+
+        if (!pass) {
+          passInput.classList.add("is-invalid");
+          valid = false;
+        } else {
+          passInput.classList.remove("is-invalid");
+        }
+
+        if (!valid) return;
+
+        // Perform login
+        const res = JobConnectAPI.login(email, pass);
+        if (res.success) {
+          errorBox.classList.add("d-none");
+          if (typeof showToast === "function") {
+            showToast("Welcome back, " + (res.user?.name || "") + "!");
+          }
+          
+          // Parse redirects
+          const params = new URLSearchParams(window.location.search);
+          const redirect = params.get("redirect");
+          
+          setTimeout(() => {
+            if (redirect) {
+              window.location.href = "./" + redirect;
+            } else {
+              // Standard user role routing
+              if (res.user.role === 'student') window.location.href = "./student/dashboard.html";
+              else if (res.user.role === 'hr') window.location.href = "./hr/dashboard.html";
+              else if (res.user.role === 'admin') window.location.href = "./admin/dashboard.html";
+              else window.location.href = "./index.html";
+            }
+          }, 200);
+        } else {
+          errorBox.innerText = res.message || "Invalid credentials.";
+          errorBox.classList.remove("d-none");
+          if (typeof showToast === "function") {
+            showToast(res.message || "Authorization failed.", "danger");
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

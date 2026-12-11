@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect Meet - Live Interview</title>
+  
+  <script>
+    // Ensure localhost context so Chromium allows hardware webcam and microphone permissions
+    if (window.location.protocol === 'http:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      const localUrl = window.location.href.replace(window.location.hostname, 'localhost');
+      window.location.replace(localUrl);
+    }
+  </script>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    
+    .video-grid-area {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      padding: 1.25rem;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    @media (max-width: 900px) {
+      .video-grid-area {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+    
+    .video-tile-box {
+      background: #111827;
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 260px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.3s ease;
+    }
+    
+    .video-tile-box.speaking {
+      border-color: #10b981;
+    }
+    
+    .video-stream-elem {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    
+    /* Mirror self camera preview naturally */
+    .video-stream-local {
+      transform: scaleX(-1);
+    }
+    
+    /* Professional Teams/Meet Initial Avatar Circle */
+    .avatar-initials-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+      user-select: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+    
+    .avatar-interviewer {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      border: 3px solid rgba(59, 130, 246, 0.4);
+    }
+    
+    .avatar-candidate {
+      background: linear-gradient(135deg, #4338ca, #6366f1);
+      border: 3px solid rgba(99, 102, 241, 0.4);
+    }
+    
+    .video-avatar-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    
+    .cam-status-pill {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      z-index: 5;
+    }
+    
+    .cam-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+    }
+    
+    .cam-status-dot.offline {
+      background-color: #ef4444;
+    }
+    
+    .video-overlay-tag {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.4rem 0.85rem;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 5;
+    }
+
+    .audio-waveform-container {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+    
+    .waveform-bar {
+      width: 3px;
+      background-color: #10b981;
+      border-radius: 2px;
+      animation: wavePulse 1.2s infinite ease-in-out;
+    }
+    
+    .waveform-bar:nth-child(1) { height: 10px; animation-delay: 0.1s; }
+    .waveform-bar:nth-child(2) { height: 14px; animation-delay: 0.3s; }
+    .waveform-bar:nth-child(3) { height: 8px; animation-delay: 0.2s; }
+    .waveform-bar:nth-child(4) { height: 12px; animation-delay: 0.4s; }
+    
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+    
+    .video-controls-dock {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      z-index: 100;
+    }
+    
+    .video-ctrl-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    
+    .video-ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+    
+    .video-ctrl-btn.btn-active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    
+    .video-ctrl-btn.btn-danger-ctrl {
+      background: #ef4444;
+      color: #ffffff;
+    }
+    
+    .video-ctrl-btn.btn-danger-ctrl:hover {
+      background: #dc2626;
+    }
+    
+    .video-side-drawer {
+      width: 360px;
+      background: #0f172a;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .chat-msg-bubble {
+      padding: 0.65rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin-bottom: 0.65rem;
+      max-width: 85%;
+    }
+    
+    .chat-msg-self {
+      background: #2563eb;
+      color: #ffffff;
+      margin-left: auto;
+      border-bottom-right-radius: 2px;
+    }
+    
+    .chat-msg-other {
+      background: #1e293b;
+      color: #f8fafc;
+      margin-right: auto;
+      border-bottom-left-radius: 2px;
+    }
+    
+    .code-editor-area {
+      background: #0d1117;
+      color: #58a6ff;
+      font-family: 'Fira Code', 'Courier New', Courier, monospace;
+      font-size: 0.85rem;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 1rem;
+      width: 100%;
+      height: 260px;
+      resize: none;
+    }
+    .code-editor-area:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    
+    .star-rating {
+      color: #f59e0b;
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Conference Header -->
+  <header class="video-room-header d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3">
+      <a href="./index.html" class="text-decoration-none d-flex align-items-center gap-2">
+        <i class="bi bi-camera-video-fill fs-4 text-primary"></i>
+        <span class="fw-bold text-white fs-5">JobConnect <span class="badge bg-primary fs-6 py-0.5 px-2">Meet</span></span>
+      </a>
+      <div class="border-start ps-3 d-none d-md-block border-secondary">
+        <div class="fw-semibold text-white small" id="vc-room-title">Technical Round 1 &bull; Core Java &amp; Spring Boot</div>
+        <small class="text-muted" style="font-size: 0.72rem;">Room ID: <code id="vc-room-code" class="text-info fw-bold">JC-ROOM-MSFT-101</code> &bull; <i class="bi bi-shield-lock-fill text-success"></i> 256-bit Encrypted</small>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <!-- Call Timer -->
+      <div class="bg-dark bg-opacity-75 px-3 py-1 rounded-pill border border-secondary text-white small d-flex align-items-center gap-2">
+        <span class="badge bg-danger rounded-circle p-1" style="width: 8px; height: 8px;"></span>
+        <span id="vc-timer" class="fw-mono fw-bold">00:00</span>
+      </div>
+
+      <!-- User Role Indicator -->
+      <div class="d-none d-sm-flex align-items-center gap-2">
+        <span class="badge bg-light text-dark fw-semibold" id="vc-role-badge">Candidate</span>
+        <span class="small text-white-50" id="vc-user-name">Jane Doe</span>
+      </div>
+
+      <!-- End Call Button -->
+      <button class="btn btn-sm btn-danger px-3 py-1" id="btn-header-end-call">
+        <i class="bi bi-telephone-x-fill me-1"></i> End Call
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Body Grid Area -->
+  <div class="d-flex flex-grow-1 overflow-hidden">
+    
+    <!-- Video Tiles Area -->
+    <div class="video-grid-area" id="video-grid-container">
+      
+      <!-- Remote Participant Tile (Interviewer) -->
+      <div class="video-tile-box speaking" id="remote-tile">
+        
+        <!-- Interviewer Representation (Clean Teams / Meet style avatar) -->
+        <div class="video-avatar-fallback text-center">
+          <div class="avatar-initials-circle avatar-interviewer mb-3" id="remote-initials">
+            SN
+          </div>
+          <div class="fw-bold text-white fs-5" id="remote-participant-name">Satya Nadella</div>
+          <small class="text-info fw-semibold" id="remote-participant-role">Microsoft HR Team</small>
+        </div>
+
+        <!-- Status Pill Top-Left -->
+        <div class="cam-status-pill">
+          <span class="cam-status-dot"></span>
+          <span class="text-white-50">Interviewer Connected</span>
+        </div>
+
+        <!-- Bottom Overlay Tag -->
+        <div class="video-overlay-tag">
+          <div class="audio-waveform-container" id="remote-waveform">
+            <div class="waveform-bar"></div>
+            <div class="waveform-bar"></div>
+            <div class="waveform-bar"></div>
+            <div class="waveform-bar"></div>
+          </div>
+          <span id="remote-tag-name">Satya Nadella / Microsoft HR Team</span>
+          <i class="bi bi-mic-fill text-success" id="remote-mic-icon"></i>
+        </div>
+      </div>
+
+      <!-- Local Participant Tile (User's Real Camera) -->
+      <div class="video-tile-box" id="local-tile">
+        <!-- Live Real Webcam Video Element -->
+        <video id="local-webcam-stream" class="video-stream-elem video-stream-local" autoplay playsinline muted></video>
+
+        <!-- Fallback Avatar (when user turns off camera) -->
+        <div class="video-avatar-fallback text-center d-none" id="local-avatar-box">
+          <div class="avatar-initials-circle avatar-candidate mb-3" id="local-initials">
+            JD
+          </div>
+          <div class="fw-bold text-white fs-5" id="local-participant-name">Jane Doe</div>
+          <small class="text-muted fw-semibold" id="local-participant-status">Camera is off</small>
+          <div class="mt-3">
+            <button class="btn btn-sm btn-primary px-3 py-1.5 fw-semibold rounded-pill" id="btn-avatar-start-cam">
+              <i class="bi bi-camera-video-fill me-1"></i> Turn On Camera
+            </button>
+          </div>
+        </div>
+
+        <!-- Camera Status Indicator Top-Left -->
+        <div class="cam-status-pill" id="local-cam-status-pill">
+          <span class="cam-status-dot" id="local-cam-dot"></span>
+          <span class="text-white" id="local-cam-mode-text">Camera On</span>
+        </div>
+
+        <!-- Bottom Overlay Tag -->
+        <div class="video-overlay-tag">
+          <span id="local-tag-name">Jane Doe</span>
+          <span class="badge bg-primary ms-1" style="font-size: 0.65rem;" id="local-tag-role">You</span>
+          <i class="bi bi-mic-fill text-success ms-1" id="local-mic-icon"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Side Panel Drawer (Chat / Live Code / Scorecard) -->
+    <div class="video-side-drawer d-none" id="video-side-panel">
+      
+      <!-- Panel Tabs -->
+      <div class="p-2 border-bottom border-secondary d-flex gap-1 bg-dark">
+        <button class="btn btn-sm btn-outline-light flex-grow-1 active side-tab-btn" data-tab="chat-tab">
+          <i class="bi bi-chat-dots-fill"></i> Chat
+        </button>
+        <button class="btn btn-sm btn-outline-light flex-grow-1 side-tab-btn" data-tab="code-tab">
+          <i class="bi bi-code-slash"></i> Live Code
+        </button>
+        <button class="btn btn-sm btn-outline-light flex-grow-1 side-tab-btn d-none" id="btn-tab-evaluation" data-tab="eval-tab">
+          <i class="bi bi-card-checklist"></i> Scorecard
+        </button>
+        <button class="btn btn-sm btn-link text-white-50 p-1" id="btn-close-side-panel">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <!-- Tab Content 1: Live Chat -->
+      <div class="p-3 d-flex flex-column flex-grow-1 side-tab-pane" id="chat-tab">
+        <h6 class="fw-bold text-white mb-2 small"><i class="bi bi-chat-left-text-fill text-primary me-1"></i> Meeting Chat</h6>
+        <div class="flex-grow-1 overflow-y-auto mb-3 p-2 border border-secondary rounded-3 bg-dark bg-opacity-50" id="chat-messages-container" style="max-height: calc(100vh - 240px);">
+          <!-- Injected chat messages -->
+        </div>
+
+        <form id="chat-send-form" class="d-flex gap-2">
+          <input type="text" id="chat-input-text" class="form-control form-control-sm form-control-premium bg-dark text-white border-secondary" placeholder="Type a message..." required>
+          <button type="submit" class="btn btn-sm btn-primary px-3">
+            <i class="bi bi-send-fill"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Tab Content 2: Live Code Scratchpad -->
+      <div class="p-3 d-none flex-column flex-grow-1 side-tab-pane" id="code-tab">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold text-white mb-0 small"><i class="bi bi-code-square text-success me-1"></i> Technical Scratchpad</h6>
+          <select class="form-select form-select-sm bg-dark text-white border-secondary" id="code-lang-select" style="width: 120px;">
+            <option value="java" selected>Java</option>
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="sql">SQL</option>
+          </select>
+        </div>
+
+        <textarea class="code-editor-area mb-2" id="code-sandbox-text" spellcheck="false">// JobConnect Technical Interview Scratchpad
+// Problem: Write a solution to check for Balanced Parentheses
+
+public class Solution {
+    public static boolean isBalanced(String str) {
+        java.util.Stack<Character> stack = new java.util.Stack<>();
+        for (char ch : str.toCharArray()) {
+            if (ch == '(' || ch == '{' || ch == '[') {
+                stack.push(ch);
+            } else if (ch == ')' || ch == '}' || ch == ']') {
+                if (stack.isEmpty()) return false;
+                char top = stack.pop();
+                if ((ch == ')' && top != '(') ||
+                    (ch == '}' && top != '{') ||
+                    (ch == ']' && top != '[')) return false;
+            }
+        }
+        return stack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Result: " + isBalanced("{[()]}")); // -> true
+    }
+}
+</textarea>
+
+        <div class="d-flex justify-content-between align-items-center">
+          <button class="btn btn-sm btn-success px-3" id="btn-run-code"><i class="bi bi-play-fill"></i> Run Code</button>
+          <button class="btn btn-sm btn-outline-light px-3" id="btn-share-code-chat"><i class="bi bi-send"></i> Send to Chat</button>
+        </div>
+
+        <div class="mt-3 p-2 bg-dark rounded border border-secondary text-success small font-monospace" id="code-output-box" style="min-height: 50px;">
+          Output: Click 'Run Code' to execute snippet.
+        </div>
+      </div>
+
+      <!-- Tab Content 3: HR Evaluation & Scorecard (HR Only) -->
+      <div class="p-3 d-none flex-column flex-grow-1 side-tab-pane overflow-y-auto" id="eval-tab">
+        <h6 class="fw-bold text-white mb-2 small"><i class="bi bi-award-fill text-warning me-1"></i> Candidate Assessment Scorecard</h6>
+        <p class="text-muted small mb-3">Record evaluation metrics and submit final hiring recommendation</p>
+
+        <div class="mb-3">
+          <label class="small text-white-50 d-block fw-semibold mb-1">Technical Skills Proficiency (1-5)</label>
+          <div class="d-flex gap-2 star-rating" data-criteria="technical">
+            <i class="bi bi-star-fill text-warning" data-val="1"></i>
+            <i class="bi bi-star-fill text-warning" data-val="2"></i>
+            <i class="bi bi-star-fill text-warning" data-val="3"></i>
+            <i class="bi bi-star-fill text-warning" data-val="4"></i>
+            <i class="bi bi-star-fill text-warning" data-val="5"></i>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="small text-white-50 d-block fw-semibold mb-1">Problem Solving & Logic (1-5)</label>
+          <div class="d-flex gap-2 star-rating" data-criteria="problem-solving">
+            <i class="bi bi-star-fill text-warning" data-val="1"></i>
+            <i class="bi bi-star-fill text-warning" data-val="2"></i>
+            <i class="bi bi-star-fill text-warning" data-val="3"></i>
+            <i class="bi bi-star-fill text-warning" data-val="4"></i>
+            <i class="bi bi-star text-secondary" data-val="5"></i>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="small text-white-50 d-block fw-semibold mb-1">Communication & Alignment (1-5)</label>
+          <div class="d-flex gap-2 star-rating" data-criteria="communication">
+            <i class="bi bi-star-fill text-warning" data-val="1"></i>
+            <i class="bi bi-star-fill text-warning" data-val="2"></i>
+            <i class="bi bi-star-fill text-warning" data-val="3"></i>
+            <i class="bi bi-star-fill text-warning" data-val="4"></i>
+            <i class="bi bi-star text-secondary" data-val="5"></i>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="small text-white-50 d-block fw-semibold mb-1">Interviewer Feedback & Notes</label>
+          <textarea id="eval-feedback-notes" class="form-control form-control-sm bg-dark text-white border-secondary" rows="3">Demonstrated strong technical command of core backend architecture, Java OOP, and problem solving.</textarea>
+        </div>
+
+        <div class="d-grid gap-2 pt-2 border-top border-secondary">
+          <button class="btn btn-sm btn-success fw-bold py-2" id="btn-eval-select-hire">
+            <i class="bi bi-trophy-fill me-1"></i> Pass Candidate & Confirm Selection
+          </button>
+          <button class="btn btn-sm btn-primary fw-bold py-2" id="btn-eval-shortlist-next">
+            <i class="bi bi-patch-check-fill me-1"></i> Shortlist for Next Round
+          </button>
+          <button class="btn btn-sm btn-outline-danger py-1" id="btn-eval-reject">
+            <i class="bi bi-slash-circle me-1"></i> Reject Candidate
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Bottom Floating Control Dock -->
+  <footer class="video-controls-dock">
+    <!-- Mic Toggle -->
+    <button class="video-ctrl-btn btn-active" id="btn-toggle-mic" title="Mute / Unmute Microphone">
+      <i class="bi bi-mic-fill" id="mic-icon-state"></i>
+    </button>
+
+    <!-- Camera Toggle -->
+    <button class="video-ctrl-btn btn-active" id="btn-toggle-camera" title="Turn Camera ON / OFF">
+      <i class="bi bi-camera-video-fill" id="cam-icon-state"></i>
+    </button>
+
+    <!-- Screen Share -->
+    <button class="video-ctrl-btn" id="btn-toggle-screenshare" title="Share Screen">
+      <i class="bi bi-display"></i>
+    </button>
+
+    <!-- Chat Drawer Toggle -->
+    <button class="video-ctrl-btn" id="btn-toggle-chat" title="Open Meeting Chat">
+      <i class="bi bi-chat-dots"></i>
+    </button>
+
+    <!-- Code Editor Toggle -->
+    <button class="video-ctrl-btn" id="btn-toggle-code" title="Collaborative Code Pad">
+      <i class="bi bi-code-slash"></i>
+    </button>
+
+    <!-- Scorecard Toggle (HR) -->
+    <button class="video-ctrl-btn d-none" id="btn-toggle-scorecard" title="Interview Evaluation Scorecard">
+      <i class="bi bi-card-checklist"></i>
+    </button>
+
+    <!-- Resume Quick View -->
+    <button class="video-ctrl-btn" id="btn-quick-resume" title="Preview Candidate Resume">
+      <i class="bi bi-file-earmark-person"></i>
+    </button>
+
+    <!-- End Call -->
+    <button class="video-ctrl-btn btn-danger-ctrl" id="btn-dock-end-call" title="Leave Conference">
+      <i class="bi bi-telephone-x-fill"></i>
+    </button>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/common.js"></script>
+  <script>
+    (function() {
+      // 1. Check user login
+      const currUser = JobConnectAPI.getCurrentUser();
+      if (!currUser) {
+        window.showAlert("Authentication required to join the conference room.", "info", () => {
+          window.location.href = "./login.html";
+        });
+        return;
+      }
+
+      // 2. Parse room params
+      const params = new URLSearchParams(window.location.search);
+      const roomCode = params.get("room") || "JC-ROOM-MSFT-101";
+      const appId = params.get("appId");
+
+      let application = appId ? JobConnectAPI.getApplication(appId) : null;
+      let interview = JobConnectAPI.getInterview(roomCode);
+
+      if (!interview && application) {
+        interview = JobConnectAPI.getInterviewByAppId(application.id);
+      }
+
+      // Populate header info properly
+      document.getElementById("vc-room-code").innerText = roomCode;
+      
+      const job = (interview && interview.jobId) ? JobConnectAPI.getJob(interview.jobId) : (application ? JobConnectAPI.getJob(application.jobId) : null);
+      const company = (interview && interview.companyId) ? JobConnectAPI.getCompany(interview.companyId) : (job?.company ? { name: job.company } : null);
+      
+      const roundTitle = interview?.roundTitle || "Technical Round 1: Core Java & Spring Boot";
+      const jobTitle = interview?.jobTitle || job?.title || "Junior Java Developer";
+      const compName = interview?.companyName || company?.name || "Microsoft";
+
+      document.getElementById("vc-room-title").innerHTML = `${roundTitle} <span class="text-white-50 mx-1">•</span> <span class="text-info">${jobTitle} (${compName})</span>`;
+
+      const isHR = currUser.role === 'hr' || currUser.role === 'admin';
+      document.getElementById("vc-role-badge").innerText = isHR ? "HR Interviewer" : "Candidate";
+      document.getElementById("vc-role-badge").className = isHR ? "badge bg-primary text-white" : "badge bg-success text-white";
+      document.getElementById("vc-user-name").innerText = currUser.name;
+
+      // Show Scorecard button if HR
+      if (isHR) {
+        document.getElementById("btn-toggle-scorecard").classList.remove("d-none");
+        document.getElementById("btn-tab-evaluation").classList.remove("d-none");
+      }
+
+      // Calculate Initials
+      function getInitials(name) {
+        if (!name) return "U";
+        const parts = name.trim().split(/\s+/);
+        if (parts.length >= 2) {
+          return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+        return parts[0].substring(0, 2).toUpperCase();
+      }
+
+      // Set participant display names & initials
+      const localName = currUser.name;
+      document.getElementById("local-participant-name").innerText = localName;
+      document.getElementById("local-tag-name").innerText = localName;
+      document.getElementById("local-initials").innerText = getInitials(localName);
+
+      let otherName = isHR ? (application?.studentName || "Jane Doe") : (interview?.interviewerName || "Satya Nadella / Microsoft HR Team");
+      let otherRole = isHR ? "Candidate" : "Microsoft HR Team";
+      document.getElementById("remote-participant-name").innerText = otherName;
+      document.getElementById("remote-participant-role").innerText = otherRole;
+      document.getElementById("remote-tag-name").innerText = otherName;
+      document.getElementById("remote-initials").innerText = isHR ? getInitials(application?.studentName || "JD") : "SN";
+
+      // Call Timer
+      let seconds = 0;
+      setInterval(() => {
+        seconds++;
+        const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const secs = String(seconds % 60).padStart(2, '0');
+        document.getElementById("vc-timer").innerText = `${mins}:${secs}`;
+      }, 1000);
+
+      // ==========================================
+      // STATE & REAL WEBCAM INITIALIZATION
+      // ==========================================
+      let localStream = null;
+      let micEnabled = true;
+      let camEnabled = true;
+
+      const localVideoEl = document.getElementById("local-webcam-stream");
+      const localAvatarBox = document.getElementById("local-avatar-box");
+      const localCamDot = document.getElementById("local-cam-dot");
+      const localCamStatusText = document.getElementById("local-cam-mode-text");
+
+      // Request and start real hardware webcam
+      async function startRealWebcam() {
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            console.warn("navigator.mediaDevices not available");
+            showCameraOffState();
+            return;
+          }
+
+          if (localStream) {
+            localStream.getTracks().forEach(t => t.stop());
+            localStream = null;
+          }
+
+          let stream = null;
+          try {
+            // Attempt standard video + audio
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" },
+              audio: true
+            });
+          } catch (e1) {
+            console.warn("Video + audio failed, falling back to video only:", e1);
+            // Fallback: video only
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: true,
+              audio: false
+            });
+          }
+
+          if (stream) {
+            localStream = stream;
+            localVideoEl.srcObject = localStream;
+            localVideoEl.classList.remove("d-none");
+            localVideoEl.classList.add("video-stream-local");
+            localAvatarBox.classList.add("d-none");
+            camEnabled = true;
+
+            localCamDot.className = "cam-status-dot";
+            localCamStatusText.innerText = "Camera On";
+
+            document.getElementById("btn-toggle-camera").classList.add("btn-active");
+            document.getElementById("btn-toggle-camera").classList.remove("btn-danger-ctrl");
+            document.getElementById("cam-icon-state").className = "bi bi-camera-video-fill";
+
+            showToast("Webcam connected.", "success");
+          }
+        } catch (err) {
+          console.warn("Camera could not be accessed:", err);
+          showCameraOffState();
+        }
+      }
+
+      function showCameraOffState() {
+        camEnabled = false;
+        localVideoEl.classList.add("d-none");
+        localAvatarBox.classList.remove("d-none");
+
+        localCamDot.className = "cam-status-dot offline";
+        localCamStatusText.innerText = "Camera Off";
+
+        const btn = document.getElementById("btn-toggle-camera");
+        btn.classList.remove("btn-active");
+        btn.classList.add("btn-danger-ctrl");
+        document.getElementById("cam-icon-state").className = "bi bi-camera-video-off-fill";
+      }
+
+      // Initialize real camera
+      startRealWebcam();
+
+      // ==========================================
+      // CONTROLS: MIC, CAMERA, SCREEN SHARE
+      // ==========================================
+
+      // Toggle Microphone
+      document.getElementById("btn-toggle-mic").addEventListener("click", () => {
+        micEnabled = !micEnabled;
+        if (localStream) {
+          localStream.getAudioTracks().forEach(track => track.enabled = micEnabled);
+        }
+        const btn = document.getElementById("btn-toggle-mic");
+        const icon = document.getElementById("mic-icon-state");
+        const tagIcon = document.getElementById("local-mic-icon");
+
+        if (micEnabled) {
+          btn.classList.add("btn-active");
+          btn.classList.remove("btn-danger-ctrl");
+          icon.className = "bi bi-mic-fill";
+          tagIcon.className = "bi bi-mic-fill text-success ms-1";
+          showToast("Microphone unmuted.");
+        } else {
+          btn.classList.remove("btn-active");
+          btn.classList.add("btn-danger-ctrl");
+          icon.className = "bi bi-mic-mute-fill";
+          tagIcon.className = "bi bi-mic-mute-fill text-danger ms-1";
+          showToast("Microphone muted.", "danger");
+        }
+      });
+
+      // Toggle Camera
+      function toggleCamera() {
+        if (camEnabled) {
+          if (localStream) {
+            localStream.getVideoTracks().forEach(track => track.enabled = false);
+          }
+          showCameraOffState();
+          showToast("Camera turned off.", "warning");
+        } else {
+          if (localStream && localStream.getVideoTracks().length > 0) {
+            localStream.getVideoTracks().forEach(track => track.enabled = true);
+            localVideoEl.classList.remove("d-none");
+            localAvatarBox.classList.add("d-none");
+            camEnabled = true;
+
+            localCamDot.className = "cam-status-dot";
+            localCamStatusText.innerText = "Camera On";
+
+            const btn = document.getElementById("btn-toggle-camera");
+            btn.classList.add("btn-active");
+            btn.classList.remove("btn-danger-ctrl");
+            document.getElementById("cam-icon-state").className = "bi bi-camera-video-fill";
+            showToast("Camera turned on.");
+          } else {
+            startRealWebcam();
+          }
+        }
+      }
+
+      document.getElementById("btn-toggle-camera").addEventListener("click", toggleCamera);
+      document.getElementById("btn-avatar-start-cam").addEventListener("click", toggleCamera);
+
+      // Screen Sharing
+      let screenSharing = false;
+      document.getElementById("btn-toggle-screenshare").addEventListener("click", async () => {
+        if (!screenSharing) {
+          try {
+            if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+              const displayStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+              localVideoEl.srcObject = displayStream;
+              localVideoEl.classList.remove("d-none");
+              localVideoEl.classList.remove("video-stream-local");
+              localAvatarBox.classList.add("d-none");
+              screenSharing = true;
+              document.getElementById("btn-toggle-screenshare").classList.add("btn-active");
+              showToast("Screen sharing started.");
+
+              displayStream.getVideoTracks()[0].onended = () => {
+                screenSharing = false;
+                document.getElementById("btn-toggle-screenshare").classList.remove("btn-active");
+                if (localStream && camEnabled) {
+                  localVideoEl.srcObject = localStream;
+                  localVideoEl.classList.add("video-stream-local");
+                } else {
+                  showCameraOffState();
+                }
+              };
+            }
+          } catch (e) {
+            console.log("Screen share cancelled:", e);
+          }
+        } else {
+          screenSharing = false;
+          document.getElementById("btn-toggle-screenshare").classList.remove("btn-active");
+          showToast("Screen share stopped.");
+          if (localStream && camEnabled) {
+            localVideoEl.srcObject = localStream;
+            localVideoEl.classList.add("video-stream-local");
+          } else {
+            showCameraOffState();
+          }
+        }
+      });
+
+      // Side Drawer Tabs Logic
+      const sidePanel = document.getElementById("video-side-panel");
+
+      function openSideTab(tabId) {
+        sidePanel.classList.remove("d-none");
+        document.querySelectorAll(".side-tab-btn").forEach(b => {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
+        });
+        document.querySelectorAll(".side-tab-pane").forEach(p => {
+          p.classList.toggle("d-none", p.id !== tabId);
+          p.classList.toggle("d-flex", p.id === tabId);
+        });
+      }
+
+      document.querySelectorAll(".side-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openSideTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.getElementById("btn-toggle-chat").addEventListener("click", () => {
+        if (!sidePanel.classList.contains("d-none") && document.getElementById("chat-tab").classList.contains("d-flex")) {
+          sidePanel.classList.add("d-none");
+        } else {
+          openSideTab("chat-tab");
+        }
+      });
+
+      document.getElementById("btn-toggle-code").addEventListener("click", () => {
+        if (!sidePanel.classList.contains("d-none") && document.getElementById("code-tab").classList.contains("d-flex")) {
+          sidePanel.classList.add("d-none");
+        } else {
+          openSideTab("code-tab");
+        }
+      });
+
+      document.getElementById("btn-toggle-scorecard").addEventListener("click", () => {
+        if (!sidePanel.classList.contains("d-none") && document.getElementById("eval-tab").classList.contains("d-flex")) {
+          sidePanel.classList.add("d-none");
+        } else {
+          openSideTab("eval-tab");
+        }
+      });
+
+      document.getElementById("btn-close-side-panel").addEventListener("click", () => {
+        sidePanel.classList.add("d-none");
+      });
+
+      // Quick Resume button
+      document.getElementById("btn-quick-resume").addEventListener("click", () => {
+        if (application) {
+          window.openResumeModal(application.id);
+        } else {
+          window.openResumeModal(currUser.email);
+        }
+      });
+
+      // Live In-Meeting Chat
+      const chatContainer = document.getElementById("chat-messages-container");
+      const chatMessages = [
+        { sender: otherName, text: `Hello ${localName}! Welcome to the interview room. Please let me know when you are ready to begin.`, time: "Just now", isSelf: false }
+      ];
+
+      function renderChat() {
+        chatContainer.innerHTML = chatMessages.map(m => `
+          <div class="chat-msg-bubble ${m.isSelf ? 'chat-msg-self' : 'chat-msg-other'}">
+            <div class="fw-bold mb-1" style="font-size: 0.72rem; opacity: 0.85;">${m.sender} &bull; ${m.time}</div>
+            <div>${m.text}</div>
+          </div>
+        `).join("");
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      }
+
+      renderChat();
+
+      document.getElementById("chat-send-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("chat-input-text");
+        const val = input.value.trim();
+        if (!val) return;
+
+        chatMessages.push({
+          sender: localName,
+          text: val,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          isSelf: true
+        });
+
+        input.value = "";
+        renderChat();
+
+        setTimeout(() => {
+          const autoReplies = [
+            "Sounds good! Let's examine the first problem in the coding pad.",
+            "Can you walk me through the time complexity of that solution?",
+            "Understood. How would you handle potential edge cases or null inputs?",
+            "Great, let's proceed."
+          ];
+          const randomReply = autoReplies[Math.floor(Math.random() * autoReplies.length)];
+          chatMessages.push({
+            sender: otherName,
+            text: randomReply,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            isSelf: false
+          });
+          renderChat();
+        }, 1600);
+      });
+
+      // Code Sandbox Run
+      document.getElementById("btn-run-code").addEventListener("click", () => {
+        const outputBox = document.getElementById("code-output-box");
+        outputBox.innerHTML = '<span class="text-white">Compiling and running Solution.java...</span>';
+        
+        setTimeout(() => {
+          outputBox.innerHTML = `<span class="text-success">&gt; javac Solution.java<br>&gt; java Solution<br>&gt; Result: true<br>&gt; All unit tests passed. (Runtime: 1ms)</span>`;
+          showToast("Code executed successfully.");
+        }, 400);
+      });
+
+      document.getElementById("btn-share-code-chat").addEventListener("click", () => {
+        const code = document.getElementById("code-sandbox-text").value;
+        chatMessages.push({
+          sender: localName,
+          text: `<strong>[Shared Code Snippet]:</strong><br><pre class="text-white bg-dark p-2 rounded mb-0 mt-1 small font-monospace">${code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>`,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          isSelf: true
+        });
+        openSideTab("chat-tab");
+        renderChat();
+        showToast("Code shared in chat.");
+      });
+
+      // HR Scorecard Star Rating Interactive handler
+      document.querySelectorAll(".star-rating i").forEach(star => {
+        star.addEventListener("click", (e) => {
+          const parent = e.target.closest(".star-rating");
+          const val = parseInt(e.target.getAttribute("data-val"));
+          parent.querySelectorAll("i").forEach(s => {
+            const sVal = parseInt(s.getAttribute("data-val"));
+            if (sVal <= val) {
+              s.className = "bi bi-star-fill text-warning";
+            } else {
+              s.className = "bi bi-star text-secondary";
+            }
+          });
+        });
+      });
+
+      // HR Scorecard Actions
+      if (isHR && application) {
+        document.getElementById("btn-eval-select-hire").addEventListener("click", () => {
+          const feedback = document.getElementById("eval-feedback-notes").value;
+          JobConnectAPI.saveInterviewFeedback(interview?.id || roomCode, { result: "Selected", notes: feedback });
+          JobConnectAPI.updateApplicationStatus(application.id, "Selected");
+          window.showAlert(`Candidate <strong>${application.studentName}</strong> has been selected and marked as <strong>HIRED</strong>!`, "success", () => {
+            window.location.href = "./hr/applicant-details.html?id=" + application.id;
+          });
+        });
+
+        document.getElementById("btn-eval-shortlist-next").addEventListener("click", () => {
+          const feedback = document.getElementById("eval-feedback-notes").value;
+          JobConnectAPI.saveInterviewFeedback(interview?.id || roomCode, { result: "Shortlisted", notes: feedback });
+          JobConnectAPI.updateApplicationStatus(application.id, "Shortlisted");
+          window.showAlert(`Candidate <strong>${application.studentName}</strong> advanced in the shortlist!`, "success", () => {
+            window.location.href = "./hr/applicant-details.html?id=" + application.id;
+          });
+        });
+
+        document.getElementById("btn-eval-reject").addEventListener("click", () => {
+          if (confirm("Are you sure you want to reject this applicant?")) {
+            JobConnectAPI.updateApplicationStatus(application.id, "Rejected");
+            window.showAlert(`Candidate application marked as Rejected.`, "danger", () => {
+              window.location.href = "./hr/applicants.html";
+            });
+          }
+        });
+      }
+
+      // End Call Handlers
+      function exitConference() {
+        if (confirm("Are you sure you want to leave the video interview?")) {
+          if (localStream) {
+            localStream.getTracks().forEach(track => track.stop());
+          }
+          if (isHR) {
+            window.location.href = "./hr/dashboard.html";
+          } else {
+            window.location.href = "./student/dashboard.html";
+          }
+        }
+      }
+
+      document.getElementById("btn-header-end-call").addEventListener("click", exitConference);
+      document.getElementById("btn-dock-end-call").addEventListener("click", exitConference);
+
+    })();
+  </script>
+</body>
+</html>

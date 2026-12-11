@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect - My Student Profile</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Dashboard Container Shell -->
+  <div class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar-premium">
+      <div class="px-2 mb-3 d-none d-lg-block">
+        <h6 class="text-uppercase text-muted fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Student Menu</h6>
+      </div>
+      <a href="./dashboard.html" class="sidebar-link"><i class="bi bi-grid-fill"></i> Dashboard</a>
+      <a href="./jobs.html" class="sidebar-link"><i class="bi bi-search"></i> Find Jobs</a>
+      <a href="./saved-jobs.html" class="sidebar-link"><i class="bi bi-bookmark-fill"></i> Saved Jobs</a>
+      <a href="./applications.html" class="sidebar-link"><i class="bi bi-file-earmark-person"></i> My Applications</a>
+      <a href="./profile.html" class="sidebar-link active"><i class="bi bi-person-gear"></i> My Profile</a>
+      <hr class="my-3 text-muted opacity-25">
+      <a href="javascript:void(0)" class="sidebar-link text-danger logout-btn"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <div class="mb-4">
+        <h2 class="fw-bold mb-1">My Student Profile</h2>
+        <p class="text-muted">Manage your personal details, education credentials, skills, and resume attachments</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Form fields editor spanning full container width -->
+        <div class="col-12">
+          <div class="card card-premium p-4 bg-white border-0 shadow-sm">
+            <form id="seeker-profile-form">
+              
+              <!-- Personal Details -->
+              <h5 class="fw-bold mb-3 border-bottom pb-2 text-primary">Personal Information</h5>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">Full Name *</label>
+                  <input type="text" id="input-sk-name" class="form-control form-control-premium" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">Headline *</label>
+                  <input type="text" id="input-sk-title" class="form-control form-control-premium" required placeholder="e.g. Junior Java & React Student">
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label small text-muted fw-semibold">Profile Photo URL</label>
+                  <input type="text" id="input-sk-avatar" class="form-control form-control-premium" placeholder="e.g. https://... (leave blank for no photo)">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">Email Address *</label>
+                  <input type="email" id="input-sk-email" class="form-control form-control-premium bg-light" readonly>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">Phone Number</label>
+                  <input type="text" id="input-sk-phone" class="form-control form-control-premium">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small text-muted fw-semibold">Date of Birth</label>
+                  <input type="date" id="input-sk-dob" class="form-control form-control-premium">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small text-muted fw-semibold">Age</label>
+                  <input type="number" id="input-sk-age" class="form-control form-control-premium">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small text-muted fw-semibold">Gender</label>
+                  <select id="input-sk-gender" class="form-select form-select-premium bg-light border-0 shadow-sm">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">City</label>
+                  <input type="text" id="input-sk-city" class="form-control form-control-premium">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">State</label>
+                  <input type="text" id="input-sk-state" class="form-control form-control-premium">
+                </div>
+                <div class="col-12">
+                  <label class="form-label small text-muted fw-semibold">Full Address</label>
+                  <input type="text" id="input-sk-address" class="form-control form-control-premium">
+                </div>
+              </div>
+
+              <!-- Education Credentials -->
+              <h5 class="fw-bold mb-3 border-bottom pb-2 text-primary">Education</h5>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">Highest Qualification</label>
+                  <input type="text" id="input-sk-edu-hq" class="form-control form-control-premium" placeholder="e.g. MCA, BTech">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">Degree / Course</label>
+                  <input type="text" id="input-sk-edu-degree" class="form-control form-control-premium" placeholder="e.g. Master of Computer Applications">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">Specialization</label>
+                  <input type="text" id="input-sk-edu-spec" class="form-control form-control-premium" placeholder="e.g. Computer Science">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">College / University</label>
+                  <input type="text" id="input-sk-edu-college" class="form-control form-control-premium" placeholder="e.g. Kristu Jayanti College">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">Graduation Year</label>
+                  <input type="text" id="input-sk-edu-year" class="form-control form-control-premium">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">Percentage / CGPA</label>
+                  <input type="text" id="input-sk-edu-gpa" class="form-control form-control-premium">
+                </div>
+              </div>
+
+              <!-- Professional Skills -->
+              <h5 class="fw-bold mb-3 border-bottom pb-2 text-primary">Skills</h5>
+              <div class="row g-3 mb-4">
+                <div class="col-12">
+                  <label class="form-label small text-muted fw-semibold">Technical Skills (Comma-separated)</label>
+                  <input type="text" id="input-sk-skills-tech" class="form-control form-control-premium" placeholder="e.g. Java, Python, SQL, HTML, CSS, JavaScript">
+                </div>
+                <div class="col-12">
+                  <label class="form-label small text-muted fw-semibold">Soft Skills (Comma-separated)</label>
+                  <input type="text" id="input-sk-skills-soft" class="form-control form-control-premium" placeholder="e.g. Communication, Teamwork, Problem Solving, Leadership">
+                </div>
+              </div>
+
+              <!-- Experience Details -->
+              <h5 class="fw-bold mb-3 border-bottom pb-2 text-primary">Experience</h5>
+              <div class="mb-3">
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="profileExpStatus" id="profile-exp-fresher" value="fresher" checked>
+                  <label class="form-check-label small" for="profile-exp-fresher">Fresher</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="profileExpStatus" id="profile-exp-experienced" value="experienced">
+                  <label class="form-check-label small" for="profile-exp-experienced">Experienced</label>
+                </div>
+              </div>
+
+              <div id="profile-exp-details-panel" class="row g-3 mb-4 d-none">
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">Previous Company</label>
+                  <input type="text" id="input-sk-exp-company" class="form-control form-control-premium">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-muted fw-semibold">Job Role</label>
+                  <input type="text" id="input-sk-exp-role" class="form-control form-control-premium">
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label small text-muted fw-semibold">Years of Experience</label>
+                  <input type="number" id="input-sk-exp-years" class="form-control form-control-premium">
+                </div>
+                <div class="col-12">
+                  <label class="form-label small text-muted fw-semibold">Description</label>
+                  <textarea id="input-sk-exp-desc" class="form-control form-control-premium" rows="3"></textarea>
+                </div>
+              </div>
+
+              <!-- Resume Upload file picker -->
+              <h5 class="fw-bold mb-3 border-bottom pb-2 text-primary">Resume File Attachment</h5>
+              <div class="mb-3">
+                <span class="small text-muted fw-semibold d-block mb-1">Current Attached Resume:</span>
+                <div class="p-2 bg-light border rounded d-flex align-items-center justify-content-between mb-2" style="max-width: 400px;">
+                  <div class="text-truncate me-2">
+                    <i class="bi bi-file-earmark-pdf text-danger fs-5"></i>
+                    <span id="seeker-profile-resume-name" class="fw-semibold">No resume uploaded</span>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-link text-danger p-0 text-decoration-none" id="btn-profile-remove-resume">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="row g-3 mb-4">
+                <div class="col-12">
+                  <label class="form-label small text-muted fw-semibold">Upload / Replace Resume Document (PDF/DOCX)</label>
+                  <input type="file" id="input-sk-resume" class="form-control form-control-premium">
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-top text-end">
+                <button type="submit" class="btn btn-primary-premium btn-sm px-4">Save Changes</button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Dynamic Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/student.js"></script>
+</body>
+</html>

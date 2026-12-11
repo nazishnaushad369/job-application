@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect - System Submissions</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Dashboard Container Shell -->
+  <div class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar-premium">
+      <div class="px-2 mb-3 d-none d-lg-block">
+        <h6 class="text-uppercase text-muted fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Admin Menu</h6>
+      </div>
+      <a href="./dashboard.html" class="sidebar-link"><i class="bi bi-speedometer"></i> Dashboard</a>
+      <a href="./job-seekers.html" class="sidebar-link"><i class="bi bi-people-fill"></i> Students</a>
+      <a href="./recruiters.html" class="sidebar-link"><i class="bi bi-building"></i> Companies / HR</a>
+      <a href="./jobs.html" class="sidebar-link"><i class="bi bi-briefcase"></i> Manage Jobs</a>
+      <a href="./applications.html" class="sidebar-link active"><i class="bi bi-file-earmark-spreadsheet"></i> Applications</a>
+      <a href="./reports.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i> Reports</a>
+      <hr class="my-3 text-muted opacity-25">
+      <a href="javascript:void(0)" class="sidebar-link text-danger logout-btn"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <div class="mb-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+        <div>
+          <h2 class="fw-bold mb-1" style="background: linear-gradient(135deg, var(--primary-color), #818cf8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Global Submissions Audit</h2>
+          <p class="text-muted">Review, delete, filter, or inspect active job seeker applications</p>
+        </div>
+        <button id="reset-db-btn" class="btn btn-sm btn-outline-premium text-nowrap"><i class="bi bi-arrow-counterclockwise"></i> Reset Demo Data</button>
+      </div>
+
+      <!-- Metrics Widgets -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="card card-premium p-3 border-0 bg-white stat-card-premium shadow-sm">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <small class="text-muted fw-semibold">TOTAL SUBMISSIONS</small>
+                <h3 class="fw-bold mb-0 mt-1" id="metric-total-apps">0</h3>
+              </div>
+              <span class="fs-3 text-primary bg-light p-2 rounded-3" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-file-earmark-spreadsheet"></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card card-premium p-3 border-0 bg-white stat-card-warning shadow-sm">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <small class="text-muted fw-semibold">UNDER REVIEW</small>
+                <h3 class="fw-bold mb-0 mt-1" id="metric-review-apps">0</h3>
+              </div>
+              <span class="fs-3 text-warning bg-light p-2 rounded-3" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-clock-history"></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card card-premium p-3 border-0 bg-white stat-card-success shadow-sm">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <small class="text-muted fw-semibold">SHORTLISTED</small>
+                <h3 class="fw-bold mb-0 mt-1" id="metric-shortlist-apps">0</h3>
+              </div>
+              <span class="fs-3 text-success bg-light p-2 rounded-3" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-person-check"></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card card-premium p-3 border-0 bg-white stat-card-primary shadow-sm" style="border-left-color: #4f46e5;">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <small class="text-muted fw-semibold">SELECTED</small>
+                <h3 class="fw-bold mb-0 mt-1" id="metric-selected-apps">0</h3>
+              </div>
+              <span class="fs-3 text-info bg-light p-2 rounded-3" style="color: #4f46e5 !important; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-trophy"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="card card-premium p-3 border-0 bg-white shadow-sm mb-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-8">
+            <div class="input-group border rounded-3 px-2 py-1 bg-light">
+              <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-search"></i></span>
+              <input type="text" id="app-search-input" class="form-control border-0 bg-transparent shadow-none" placeholder="Search by candidate name, email, or applied position...">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="input-group border rounded-3 px-2 py-1 bg-light">
+              <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-filter"></i></span>
+              <select id="app-status-filter" class="form-select border-0 bg-transparent shadow-none text-muted fw-semibold">
+                <option value="All">All Pipeline Statuses</option>
+                <option value="Applied">Applied</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Applications table -->
+      <div class="card card-premium p-4 border-0 bg-white shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-premium align-middle">
+            <thead>
+              <tr class="small text-muted">
+                <th scope="col">Candidate</th>
+                <th scope="col">Applied Position</th>
+                <th scope="col">Date Submitted</th>
+                <th scope="col">Pipeline Status</th>
+                <th scope="col" class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-apps-tbody" class="small">
+              <!-- JS Injection -->
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Empty State Container -->
+        <div id="apps-empty-state" class="text-center py-5 d-none">
+          <div class="fs-1 text-muted mb-3"><i class="bi bi-file-earmark-x" style="font-size: 4rem; color: #cbd5e1;"></i></div>
+          <h5 class="fw-bold text-dark">No Applications Found</h5>
+          <p class="text-muted small max-width-350 mx-auto">No candidate records match your search criteria. Try modifying your filters or search query.</p>
+          <button id="clear-search-btn" class="btn btn-sm btn-outline-premium mt-2">Clear Filters</button>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Dynamic Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Application Inspection Modal -->
+  <div class="modal fade" id="appDetailsModal" tabindex="-1" aria-labelledby="appDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 1rem; overflow: hidden;">
+        <div class="modal-header border-0 bg-light p-4">
+          <div class="d-flex align-items-center gap-3">
+            <div id="modal-avatar-container">
+              <!-- Dynamically populated avatar -->
+            </div>
+            <div>
+              <h5 class="modal-title fw-bold text-dark mb-0" id="modal-candidate-name">Candidate Profile</h5>
+              <small class="text-muted" id="modal-candidate-email">email@example.com</small>
+            </div>
+          </div>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" style="max-height: 70vh; overflow-y: auto;">
+          <div class="row g-4">
+            <!-- Left Panel: Job & Meta Info -->
+            <div class="col-md-5 border-end">
+              <h6 class="text-uppercase text-primary-custom fw-bold mb-3" style="font-size: 0.75rem; letter-spacing: 0.5px;">Application Info</h6>
+              <div class="mb-3">
+                <span class="text-muted d-block small" style="font-size: 0.78rem;">Applied Position</span>
+                <strong class="text-dark" id="modal-job-title" style="font-size: 0.95rem;">Job Title</strong>
+              </div>
+              <div class="mb-3">
+                <span class="text-muted d-block small" style="font-size: 0.78rem;">Applied Date</span>
+                <strong class="text-dark" id="modal-applied-date" style="font-size: 0.95rem;">Date</strong>
+              </div>
+              <div class="mb-3">
+                <span class="text-muted d-block small" style="font-size: 0.78rem;">Pipeline Status</span>
+                <div id="modal-status-badge-wrapper" class="mt-1">
+                  <!-- Badges status -->
+                </div>
+              </div>
+              <div class="mb-3">
+                <span class="text-muted d-block small" style="font-size: 0.78rem;">Attached Resume</span>
+                <a href="#" id="modal-resume-link" target="_blank" class="btn btn-sm btn-outline-premium mt-1 py-1 px-3 d-inline-flex align-items-center gap-2" style="border-radius: 0.375rem;"><i class="bi bi-file-earmark-pdf"></i> <span id="modal-resume-name">resume.pdf</span></a>
+              </div>
+            </div>
+            
+            <!-- Right Panel: Cover Letter & Education -->
+            <div class="col-md-7">
+              <!-- Cover Letter Section -->
+              <h6 class="text-uppercase text-primary-custom fw-bold mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">Cover Letter / Notes</h6>
+              <div class="p-3 bg-light rounded-3 mb-4">
+                <p class="text-dark small mb-0" id="modal-cover-letter" style="white-space: pre-line; line-height: 1.5; font-style: italic;">
+                  No cover letter provided.
+                </p>
+              </div>
+              
+              <!-- Skills Section -->
+              <h6 class="text-uppercase text-primary-custom fw-bold mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">Skills Profiles</h6>
+              <div class="mb-4">
+                <span class="text-muted d-block small mb-2" style="font-size: 0.78rem;">Technical Skills</span>
+                <div id="modal-tech-skills" class="d-flex flex-wrap gap-1">
+                  <!-- Skills badges -->
+                </div>
+              </div>
+              
+              <!-- Education Section -->
+              <h6 class="text-uppercase text-primary-custom fw-bold mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">Academic Qualification</h6>
+              <div class="p-3 border rounded-3 bg-white">
+                <strong class="text-dark d-block small" id="modal-education-degree" style="font-size: 0.88rem;">Degree Name</strong>
+                <span class="text-muted small d-block" id="modal-education-college">College Name</span>
+                <div class="d-flex justify-content-between mt-2 pt-2 border-top small" style="font-size: 0.78rem;">
+                  <span class="text-muted">Graduation: <strong class="text-dark" id="modal-education-year">2026</strong></span>
+                  <span class="text-muted">GPA/CGPA: <strong class="text-dark" id="modal-education-gpa">8.5</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 bg-light p-3">
+          <button type="button" class="btn btn-sm btn-secondary px-4 py-2" data-bs-dismiss="modal" style="border-radius: 0.5rem;">Close</button>
+          <div class="dropdown">
+            <button class="btn btn-sm btn-primary-premium dropdown-toggle px-4 py-2" type="button" id="updateStatusDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              Change Status
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end border-0 shadow" aria-labelledby="updateStatusDropdown" style="border-radius: 0.5rem;">
+              <li><button class="dropdown-item small py-2 change-status-option" data-status="Applied">Applied</button></li>
+              <li><button class="dropdown-item small py-2 change-status-option" data-status="Under Review">Under Review</button></li>
+              <li><button class="dropdown-item small py-2 change-status-option" data-status="Shortlisted">Shortlisted</button></li>
+              <li><button class="dropdown-item small py-2 change-status-option" data-status="Selected">Selected</button></li>
+              <li><button class="dropdown-item small py-2 change-status-option" data-status="Rejected">Rejected</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

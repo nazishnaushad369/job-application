@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect - Company Profile Settings</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Dashboard Container Shell -->
+  <div class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar-premium">
+      <div class="px-2 mb-3 d-none d-lg-block">
+        <h6 class="text-uppercase text-muted fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">Company HR Menu</h6>
+      </div>
+      <a href="./dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="./post-job.html" class="sidebar-link"><i class="bi bi-plus-circle"></i> Post Job</a>
+      <a href="./manage-jobs.html" class="sidebar-link"><i class="bi bi-briefcase"></i> Manage Jobs</a>
+      <a href="./applicants.html" class="sidebar-link"><i class="bi bi-people"></i> Applicants</a>
+      <a href="./company-profile.html" class="sidebar-link active"><i class="bi bi-shop"></i> Company Profile</a>
+      <hr class="my-3 text-muted opacity-25">
+      <a href="javascript:void(0)" class="sidebar-link text-danger logout-btn"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <div class="mb-4">
+        <h2 class="fw-bold mb-1">Company Profile Settings</h2>
+        <p class="text-muted">Manage your corporate attributes, location coordinates, logo emblems, and description specs</p>
+      </div>
+
+      <div class="card card-premium p-4 border-0 bg-white shadow-sm">
+        <form id="recruiter-company-form">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small text-muted fw-semibold">Company Name *</label>
+              <input type="text" id="input-co-name" class="form-control form-control-premium" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted fw-semibold">Logo Emoji *</label>
+              <input type="text" id="input-co-logo" class="form-control form-control-premium" required placeholder="e.g. 💳 or 🔍">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted fw-semibold">Industry Focus *</label>
+              <input type="text" id="input-co-industry" class="form-control form-control-premium" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted fw-semibold">Company Size *</label>
+              <select id="input-co-size" class="form-select form-select-premium bg-light border-0 shadow-sm">
+                <option value="1 - 10">1 - 10 Employees</option>
+                <option value="11 - 50">11 - 50 Employees</option>
+                <option value="51 - 200">51 - 200 Employees</option>
+                <option value="201 - 1000">201 - 1000 Employees</option>
+                <option value="1000+">1000+ Employees</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted fw-semibold">HQ Location *</label>
+              <input type="text" id="input-co-location" class="form-control form-control-premium" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted fw-semibold">Website URL *</label>
+              <input type="url" id="input-co-website" class="form-control form-control-premium" required placeholder="https://example.com">
+            </div>
+            <div class="col-12">
+              <label class="form-label small text-muted fw-semibold">Company Description * (Minimum 30 characters)</label>
+              <textarea id="input-co-desc" class="form-control form-control-premium" rows="5" required minlength="30"></textarea>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-top text-end">
+            <button type="submit" class="btn btn-primary-premium btn-sm px-4">Update Profile</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Dynamic Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/hr.js"></script>
+</body>
+</html>

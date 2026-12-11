@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>JobConnect - Companies</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+
+<body>
+
+<header id="global-header"></header>
+
+<main class="py-5" style="background-color:var(--light-color)">
+  <div class="container">
+
+    <div class="mb-4">
+      <h1 class="fw-bold mb-1">Company Directory</h1>
+      <p class="text-muted">Research and connect with top technology companies.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="card card-premium p-3 border-0 bg-white mb-4 shadow-sm">
+      <form id="companies-search-form" class="row g-3">
+
+        <div class="col-md-6">
+          <div class="input-group input-group-sm">
+            <span class="input-group-text bg-transparent border-0">
+              <i class="bi bi-search"></i>
+            </span>
+            <input id="input-co-keyword"
+              class="form-control form-control-premium border-0 bg-light"
+              placeholder="Search company, industry or description">
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <select id="select-co-size"
+            class="form-select form-select-premium border-0 bg-light">
+            <option value="all">All Sizes</option>
+            <option value="startup">Startup (&lt; 1,000)</option>
+            <option value="mid">Midsize (1,000 - 10,000)</option>
+            <option value="enterprise">Enterprise (100,000+)</option>
+          </select>
+        </div>
+
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-primary-premium btn-sm">Filter</button>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="row g-4" id="companies-grid-container"></div>
+
+  </div>
+</main>
+
+<footer id="global-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./js/data.js"></script>
+<script src="./js/common.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const grid = document.getElementById("companies-grid-container");
+  const keyword = document.getElementById("input-co-keyword");
+  const size = document.getElementById("select-co-size");
+
+  document.getElementById("companies-search-form")
+    .addEventListener("submit", e => {
+      e.preventDefault();
+      applyFilters();
+    });
+
+  keyword.addEventListener("input", applyFilters);
+  size.addEventListener("change", applyFilters);
+
+  function applyFilters() {
+    const companies = JobConnectAPI.getCompanies();
+    const jobs = JobConnectAPI.getJobs();
+    const key = keyword.value.trim().toLowerCase();
+
+    const filtered = companies.filter(co => {
+
+      const matchKey = !key ||
+        co.name.toLowerCase().includes(key) ||
+        co.industry.toLowerCase().includes(key) ||
+        co.description.toLowerCase().includes(key);
+
+      let matchSize = true;
+
+      if (size.value === "startup")
+        matchSize = co.size.includes("500 - 1,000") ||
+          parseInt(co.size.replace(/[^\d]/g, "")) < 1000;
+
+      if (size.value === "mid")
+        matchSize = co.size.includes("2,000") ||
+          co.size.includes("5,000");
+
+      if (size.value === "enterprise")
+        matchSize = co.size.includes("100,000");
+
+      return matchKey && matchSize;
+    });
+
+    renderCompanies(filtered, jobs);
+  }
+
+  function renderCompanies(list, jobs) {
+
+    if (!list.length) {
+      grid.innerHTML = `
+        <div class="col-12 text-center py-5">
+          <i class="bi bi-building-exclamation text-muted display-4"></i>
+          <h5 class="fw-bold mt-3">No companies match filters</h5>
+          <p class="text-muted">Modify your search and try again.</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(co => {
+
+      const active = jobs.filter(
+        j => j.companyId === co.id && j.active
+      ).length;
+
+      return `
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-premium p-4 h-100 d-flex flex-column justify-content-between">
+
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="fs-1 bg-light p-2 rounded-3">${co.logo}</span>
+                <span class="badge bg-primary">${active} Active Jobs</span>
+              </div>
+
+              <h4 class="fw-bold mb-1">${co.name}</h4>
+
+              <div class="text-muted small mb-3">
+                <i class="bi bi-briefcase"></i> ${co.industry}
+                &nbsp;•&nbsp;
+                <i class="bi bi-people"></i> ${co.size}
+              </div>
+
+              <p class="text-muted small text-truncate-4"
+                style="line-height:1.6">${co.description}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-top d-flex gap-2">
+              <a href="${co.website}" target="_blank"
+                class="btn btn-sm btn-outline-secondary w-50">
+                <i class="bi bi-box-arrow-up-right"></i> Website
+              </a>
+
+              <a href="./jobs.html?search=${encodeURIComponent(co.name)}"
+                class="btn btn-sm btn-primary-premium w-50">
+                View Jobs
+              </a>
+            </div>
+
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  applyFilters();
+});
+</script>
+
+</body>
+</html>
